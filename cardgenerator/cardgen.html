@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Card game</title>
+    <!--what script is html using -->
+    <script src="cardgen.js" type="module"></script>
+    <!--what css is html using -->
+    <link rel="stylesheet" href="cardgenstyles.css">
+</head>
+<body>
+    <div class="sidesettings">
+        
+        <h1>Settings on the side!</h1>
+
+        <div class="slider-container">
+            <label>Number of cards in deck (before split) :</label>
+            <!-- type range makes the input into slider -->
+            <input 
+            type="range" 
+            min="4"
+            max="100"
+            value="52"
+            id="chosencardnumber"
+            >
+            <!-- IDs are needed for script to recognize the changeable html -->
+            <div id="chosencardnumberDisplay">52</div>
+        </div>
+
+        <div class="slider-container">
+            <label>Number of suits:</label>
+            <input
+            type="range"
+            min="2"
+            max="8"
+            value="4"
+            id="chosensuitnumber"
+            >
+            <div id="chosensuitnumberDisplay">4</div>
+        </div>
+
+        <label>Turn on the craaaazyyy mode?</label>
+        <button>No</button>
+        <button><img src="../imgs/jojo/jojoinseptember.jpg" alt="GOGOZEPELLI"></button>
+
+
+    </div>
+
+    <div class="playground">
+        <div class="computer-deck deck"></div>
+        <div class="computer-card-slot card-slot"></div>
+        <div class="text"></div>
+        <div class="player-deck deck"></div>
+        <div class="player-card-slot card-slot"></div>
+    </div>
+    
+</body>
+</html>

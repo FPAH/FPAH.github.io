@@ -1,0 +1,44 @@
+
+
+.sidesettings{
+  min-height: 100dvh; /*fills up the entire viewport=screen, better than vh or svh */
+  width: relative;
+  color: white; /*changes text color */
+  background:  #9B9BC4; /*changes background color */
+  justify-content: left;
+  align-items: left;
+  float:left; /* float allows 2 divs to be placed next to each other*/
+  
+}
+
+.library_grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 4rem);
+  grid-template-rows: 7rem 7rem 7rem;
+  gap: .5rem;
+  cursor: pointer; /*shows area as clickable*/
+  justify-content: center;
+  padding-top: 1rem;
+  user-select: none; /*user cannot highlight and copy the text*/
+}
+
+
+.text {
+  grid-column: span 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border: 1px solid black;
+  border-radius: .5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+}

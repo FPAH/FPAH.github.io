@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en">
+
+
+<!-- FPAH.github.io -->
+
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>something efficient for drobec</title>
+
   <style>
     :root{
       --bg1:#ffe6f0;
@@ -284,13 +290,14 @@
 
   </style>
 </head>
+
 <body>
   <main class="card" role="main">
 
     <div class="artist-card">
 
   <div class="artist-header">
-    <img src="cutekitties/cute10.jpg" alt="Artist portrait" class="artist-photo">
+    <img src="imgs/cutekitties/cute10.jpg" alt="Artist portrait" class="artist-photo">
 
     <div class="artist-info">
       <h2>Filipus Hrabalus</h2>
@@ -299,9 +306,9 @@
   </div>
 
   <div class="artist-gallery">
-    <img src="cutekitties/cute3.jpg" alt="Artwork 1">
-    <img src="cutekitties/cute2.webp" alt="Artwork 2">
-    <img src="cutekitties/cute5.jpg" alt="Artwork 3">
+    <img src="imgs/cutekitties/cute3.jpg" alt="Artwork 1">
+    <img src="imgs/cutekitties/cute2.webp" alt="Artwork 2">
+    <img src="imgs/cutekitties/cute5.jpg" alt="Artwork 3">
   </div>
 
   <div class="artist-bio">
@@ -312,9 +319,13 @@
     <div class="artist-details">
       <div><strong>Based:</strong> Slovakia</div>
       <div><strong>Experience:</strong> 22+ years</div>
-      <div><strong>Height:</strong> 122+ </div>
-      <div><a href="pearheightcalculator.html" target="_blank">Height: 22 pears</a></div>
-      <div><strong>Specialties:</strong> BSing, Trololing, Graphic Design, cuddles</div>
+      <div><strong>Height:</strong>
+        <a href="height_calculator/pearheightcalculator.html" target="_blank"> 22 pears</a>
+      </div>
+      <div><strong>Specialties:</strong> 
+        <a href="cardgenerator/cardgen.html" target="_blank"> Graphic</a>
+        <a href="cardlibrary/cardlibrary.html" target="_blank"> Design</a>
+      , cuddles, freaks of nature</div>
       <div><strong>Email:</strong> hello.fuck.you@examplary.com</div>
     </div>
   </div>
@@ -323,14 +334,14 @@
 
     <div class="img-row" aria-hidden="true">
       <div class="img-wrap">
-        <img src="cutekitties/cute4.jpg" alt="cute kitten"/>
+        <img src="imgs/cutekitties/cute4.jpg" alt="cute kitten"/>
         <div class="heart" style="left:12%; top:10%">💗</div>
         <div class="heart small" style="right:6%; bottom:12%">💕</div>
       </div>
 
 
       <div class="img-wrap">
-        <img src="cutekitties/cute6.webp" alt="cute kitten"/>
+        <img src="imgs/cutekitties/cute6.webp" alt="cute kitten"/>
         <div class="heart" style="left:6%; bottom:18%">💞</div>
         <div class="heart small" style="right:8%; top:10%">❤</div>
       </div>
@@ -359,7 +370,7 @@
     const resetBtn = document.getElementById("reset-btn");
 
     function updateScroll(word){
-      const text = ("Want some "+ word + "? • ").repeat(20);
+      const text = ("Word of the day is: "+ word + "! • ").repeat(20);
       scrollIds.forEach(id => {
         document.getElementById(id).textContent = text;
       });
