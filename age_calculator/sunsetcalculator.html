@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Cinnamon Roll Age Calculator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #f5f1e8;
+    }
+
+    /* =========================
+       SUNSET BACKGROUND
+    ========================== */
+
+    .sunset-grid {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sunset {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      filter: saturate(0.9);
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================== */
+
+    .main-content {
+      position: relative;
+      z-index: 10;
+
+      width: 100%;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+    .calculator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      padding: 25px;
+
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+      transition: transform 0.15s ease;
+    }
+
+    .calculator.bounce {
+      animation: bounceUp 0.45s ease;
+    }
+
+    @keyframes bounceUp {
+      0% {
+        transform: translateY(0);
+      }
+
+      35% {
+        transform: translateY(-10px);
+      }
+
+      65% {
+        transform: translateY(-5px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fateheader {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 5px 10px 20px;
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    input {
+      width: 120px;
+      padding: 11px 12px;
+
+      border: 2px solid #444;
+      border-radius: 10px;
+
+      background: rgba(255, 255, 255, 0.9);
+
+      font-size: 17px;
+      text-align: center;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #222;
+    }
+
+    button {
+      padding: 11px 16px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: #222;
+      color: white;
+
+      font-size: 16px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.15s ease,
+        background 0.15s ease;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .result {
+      min-height: 30px;
+      margin-top: 15px;
+
+      font-size: 24px;
+      font-weight: bold;
+
+      text-align: center;
+      color: #222;
+    }
+
+    /* =========================
+       ANIMATED FRUITS
+    ========================== */
+
+    .fruit {
+      position: fixed;
+      z-index: 3;
+
+      font-size: clamp(25px, 5vw, 55px);
+
+      pointer-events: none;
+
+      animation: floatFruit 3s ease-in-out infinite;
+    }
+
+    .banana-1 {
+      top: 5%;
+      left: 3%;
+      animation-delay: 0s;
+    }
+
+    .pear-1 {
+      top: 8%;
+      right: 4%;
+      animation-delay: 0.7s;
+    }
+
+    .banana-2 {
+      bottom: 5%;
+      right: 3%;
+      animation-delay: 1.2s;
+    }
+
+    .pear-2 {
+      bottom: 8%;
+      left: 4%;
+      animation-delay: 1.8s;
+    }
+
+    .banana-3 {
+      top: 45%;
+      left: 2%;
+      animation-delay: 2.2s;
+    }
+
+    .pear-3 {
+      top: 45%;
+      right: 2%;
+      animation-delay: 2.7s;
+    }
+
+    @keyframes floatFruit {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(5deg);
+      }
+    }
+
+    /* =========================
+       MOBILE RESPONSIVENESS
+    ========================== */
+
+    @media (max-width: 600px) {
+      .sunset-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+
+
+      
+
+      .calculator {
+        width: calc(100vw - 30px);
+        max-width: 400px;
+        padding: 20px 15px;
+      }
+
+      .input-row {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      label {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+
+      input {
+        flex: 1;
+        min-width: 50px;
+      }
+
+      button {
+        flex-shrink: 0;
+      }
+
+      .fruit {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .input-row {
+        flex-direction: column;
+      }
+
+      input,
+      button {
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       4 CAT IMAGES
+  ========================== -->
+
+  <div class="sunset-grid">
+
+    <img
+      class="sunset"
+      src="../imgs/sunsetimgs/zaclona2.jpg"
+      alt="Cat"
+    />
+
+    <img
+      class="sunset"
+      src="../imgs/sunsetimgs/zaclona1.jpg"
+      alt="Cat"
+    />
+
+    <img
+      class="sunset"
+      src="../imgs/sunsetimgs/sunset1.jpg"
+      alt="Cat"
+    />
+
+    <img
+      class="sunset"
+      src="../imgs/sunsetimgs/sunset2.jpg"      
+      alt="Cat"
+    />
+
+  </div>
+
+
+  <!-- =========================
+       ANIMATED EMOJIS
+  ========================== -->
+
+  <div class="fruit banana-1">🌙</div>
+  <div class="fruit pear-1">🌞</div>
+
+  <div class="fruit banana-2">🌙</div>
+  <div class="fruit pear-2">🌞</div>
+
+  <div class="fruit banana-3">🌘</div>
+  <div class="fruit pear-3">🌞</div>
+
+
+  <!-- =========================
+       MAIN CALCULATOR
+  ========================== -->
+
+  <main class="main-content">
+
+    <div class="calculator" id="calculator">
+
+      <div class=fateheader>Let us read your past, present and future!</div>
+      <div class=fateheader>Give us your birth date!</div>
+      <form id="birthdayForm">
+
+      <div class="input-row">
+
+        
+      <input
+          id="birthday"
+          type="number"
+          placeholder="day"
+          min="1"
+          max="31"
+          step="any"
+        />
+
+        <input
+          id="birthmonth"
+          type="number"
+          placeholder="month"
+          min="1"
+          max="12"
+          step="any"
+        />
+        <input
+          id="birthyear"
+          type="number"
+          placeholder="year"
+          min="1900"
+          step="any"
+        />
+        <button id="confirmButton" type="submit">
+          Confirm
+        </button>
+      
+
+        
+      </div>
+      </form>
+
+      <div
+        class="result"
+        id="result"
+        aria-live="polite"
+      >
+      </div>
+
+    </div>
+
+     
+  </main>
+  
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    //gets HTML element where the inputs are
+    const dateInputYear = document.getElementById("birthyear");
+    const dateInputMonth = document.getElementById("birthmonth");
+    const dateInputDay = document.getElementById("birthday");
+    const confirmButton = document.getElementById("confirmButton");
+    //gets HTML element where to update the result
+    const result = document.getElementById("result");
+    const birthdayForm = document.getElementById("birthdayForm");
+    const calculator = document.getElementById("calculator");
+
+    const now = new Date(); //gets the current date
+    const currentYear = now.getFullYear(); //gets the exact year today
+
+    //Emka month
+    //const EmkaYear = now.getFullYear() - 21;
+
+
+    function calculateSunsets() {
+
+      // Prevent the form from refreshing the page
+      //why would the form refresh the page?
+      event.preventDefault();
+
+      let birthYR = parseFloat(dateInputYear.value);
+      let birthMH = parseFloat(dateInputMonth.value);
+      let birthDY = parseFloat(dateInputDay.value);
+      
+      
+      //count as base value if nothing is input or input is 0
+        if (isNaN(birthYR) || birthYR === 0) birthYR = 2000;
+        if (isNaN(birthMH) || birthMH === 0) birthMH = 1;
+        if (isNaN(birthDY) || birthDY === 0) birthDY = 1;
+      
+      const answer = (currentYear - birthYR) * 365;
+      const fullmoon = (currentYear - birthYR) * (365/29.5);
+      const bluemoon = (currentYear - birthYR) / 2.4;
+      const YourAge = (currentYear - birthYR);
+
+
+      // Show result
+      /*if (birthYR === currentYear - 21) {
+        result.textContent =
+          "Akchually 🤓, Emka, you have experienced " +
+          answer +
+          " beautiful sunsets! Wondrous life, isnt it?";
+      }
+      else
+      */ if(birthYR >= 2000 && birthYR < 2010){
+        result.textContent = "In your "+YourAge+"  of age. You have lived through " + answer + " sunsets! Even genZ like you can make it home! You may have seen roughly " + fullmoon + " full moons during your life and for sure you missed " + bluemoon + " blue moons!";
+      }
+      else {
+      result.textContent =
+        "Okay BOOMER! You have experienced already  " +
+        answer +
+        " beautiful sunsets! Over "+YourAge+" years of a wonders and experiences!";
+      }
+
+
+      // Restart bounce animation
+      calculator.classList.remove("bounce");
+
+      // Force browser to restart animation
+      void calculator.offsetWidth;
+
+      calculator.classList.add("bounce");
+    }
+
+
+    /*
+    // Confirm button click
+    confirmButton.addEventListener("click", calculateSunsets);
+
+    // Allow pressing Enter
+    dateInputYear.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        calculateSunsets();
+      }
+    });
+    */
+   // Handle both button click and Enter
+    birthdayForm.addEventListener("submit", calculateSunsets);
+
+  </script>
+
+   
+
+</body>
+</html>

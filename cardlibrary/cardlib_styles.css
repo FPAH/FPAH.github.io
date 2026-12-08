@@ -14,8 +14,9 @@
 .library_grid {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, 4rem);
-  grid-template-rows: 7rem 7rem 7rem;
+  grid-template-columns: repeat(5, 15vh); /*how many cards we can fit next to each other*/
+  /*vh for viewport height, em is fontsize of parent element, rem is font size of root element (16px) */
+  grid-template-rows: 30vh 30vh 30vh; /*how many cards underneath*/
   gap: .5rem;
   cursor: pointer; /*shows area as clickable*/
   justify-content: center;
@@ -25,13 +26,14 @@
 
 
 .text {
-  grid-column: span 2;
+  grid-column: span 5;
+  grid-row: span 1;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.card {
+.cardslot {
   position: relative;
   height: 100%;
   width: 100%;
@@ -40,5 +42,34 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 4rem;
+  background-color: #999966; /*creates the framing color*/
+  overflow: hidden; /* prevents child extending outside the border by only cropping it*/
+  
 }
+
+.cardslot img { /*adjusts the child img to match the parent size*/
+  max-width: 90%; /*creates the spacing from within the cardslot, hence making the framing*/
+  max-height: 90%;
+  position: absolute;
+  
+}
+
+.card_effect{
+  font-size: 1rem;
+  position: absolute;
+
+}
+
+.card_title{
+  font-size: 0.8rem;
+  position: absolute;
+  padding-bottom: 30/5vh;
+
+}
+
+.card_flipside{
+  background-color: beige;
+  max-width: 90%; /*creates the spacing from within the cardslot, hence making the framing*/
+  max-height: 90%;
+}
+
